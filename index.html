@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Probabilidad - El Taller de Pato</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0faff;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .main-card {
+            background-color: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 35px;
+            border: 2px solid #e1f5fe;
+            text-align: center;
+        }
+
+        .header-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-udea { width: 85px; height: auto; }
+
+        h1 { 
+            color: #03a9f4; 
+            font-size: 32px; 
+            margin: 0; 
+            font-weight: 700;
+        }
+
+        h2 { 
+            color: #00bcd4; 
+            font-size: 22px; 
+            margin: 5px 0; 
+            font-weight: 500;
+        }
+
+        .helper-text {
+            color: #000000;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* --- VIDEO MÁS PEQUEÑO Y CENTRADO --- */
+        .video-container {
+            margin: 20px auto;
+            max-width: 500px; /* Tamaño reducido solicitado */
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        video { width: 100%; display: block; }
+
+        .intro-text {
+            color: #444; font-size: 18px; line-height: 1.6;
+            margin: 25px 0; background: #e3f2fd;
+            padding: 20px; border-radius: 20px; font-weight: 500;
+        }
+
+        .pato-image-container { 
+            margin: 25px 0; 
+            display: flex;
+            justify-content: center;
+        }
+        .pato-img { 
+            width: 280px; 
+            height: auto; 
+            border-radius: 25px; 
+            border: 4px solid #03a9f4;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .status-grid {
+            display: grid; 
+            grid-template-columns: 1fr 1fr;
+            gap: 20px; 
+            text-align: left;
+        }
+
+        .status-item {
+            background: white; padding: 20px; border-radius: 20px;
+            display: flex; align-items: center; gap: 20px; 
+            border: 2px solid #ffe082; transition: transform 0.2s;
+        }
+        .status-item:hover { transform: scale(1.03); }
+        .status-item img { width: 110px; height: 110px; border-radius: 12px; object-fit: cover; background: #f5f5f5; }
+        .status-text { font-size: 16px; font-weight: 700; color: #333; }
+
+        .example-box {
+            background-color: #fff9c4; border: 2px dashed #ffeb3b;
+            border-radius: 25px; padding: 25px; margin-top: 20px;
+        }
+
+        .quiz-section {
+            text-align: left; background: #ffffff;
+            border: 2px solid #03a9f4; border-radius: 25px;
+            padding: 25px; margin-top: 30px;
+        }
+        .question-title { color: #0288d1; font-size: 19px; font-weight: bold; margin-bottom: 20px; }
+        
+        .option {
+            margin: 12px 0; padding: 14px; border: 2px solid #f0f0f0;
+            border-radius: 12px; cursor: pointer; transition: all 0.3s;
+            font-size: 16px; background: #fafafa;
+        }
+        .option:hover { border-color: #03a9f4; background: #f1faff; }
+
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; font-weight: bold; }
+        .incorrect { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; }
+
+        .justification-box {
+            margin-top: 20px; padding: 15px; border-radius: 12px;
+            display: none; font-size: 15px; line-height: 1.5;
+        }
+        
+        .footer {
+            margin-top: 40px; font-size: 14px; color: #78909c;
+            border-top: 1px solid #eee; padding-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="header-section">
+        <img src="loogo.png" alt="Logo UdeA" class="logo-udea">
+        <h1>Módulo Para Orientar Probabilidad</h1>
+        <h2>Espacio Muestral</h2>
+    </div>
+    
+    <div class="helper-text">
+        Recuerda que el espacio muestral es el conjunto de todos los resultados posibles de un experimento.
+    </div>
+
+    <div class="video-container">
+        <video controls>
+            <source src="Videopoco.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+    </div>
+
+    <div class="intro-text">
+        Pato va a realizar una inspección técnica. Observa bien todos los posibles estados de cada parte del coche de Pocoyó:
+    </div>
+
+    <div class="pato-image-container">
+        <img src="PatooO.jpg" alt="Pato Mecánico" class="pato-img">
+    </div>
+
+    <div class="example-box">
+        <div class="status-grid">
+            <div class="status-item"><img src="freno.jpeg"><div class="status-text">1. Frenos OK</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.42 PM (1).jpeg"><div class="status-text">2. Frenos Mal</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM.jpeg"><div class="status-text">3. Luces OK</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM (1).jpeg"><div class="status-text">4. Luces Mal</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM (2).jpeg"><div class="status-text">5. Batería OK</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM (3).jpeg"><div class="status-text">6. Batería Mal</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM (4).jpeg"><div class="status-text">7. Motor OK</div></div>
+            <div class="status-item"><img src="WhatsApp Image 2026-04-09 at 3.20.43 PM (5).jpeg"><div class="status-text">8. Motor Mal</div></div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="question-title">¿Cuál de estos conjuntos representa TODO el espacio muestral de la inspección de Pato?</div>
+        
+        <div class="option" onclick="verificar(this, false, '<b>Opción A:</b> ¡Incompleto! Aquí solo mencionas los frenos y las luces.')">a) Frenos OK  - Frenos Mal - Luces OK - Luces Mal</div>
+        <div class="option" onclick="verificar(this, true, '<b>Opción B:</b> ¡Excelente! Has incluido los dos estados posibles (bien/mal) de los cuatro componentes inspeccionados.')">b) Frenos OK - Frenos Mal, Luces OK - Luces Mal, Batería OK - Batería Mal, Motor OK - Motor Mal</div>
+        <div class="option" onclick="verificar(this, false, '<b>Opción C:</b> ¡Cuidado! Estos son los personajes, no los resultados técnicos de la inspección.')">c) Pato - Pocoyó - Elly - Pajaroto</div>
+        <div class="option" onclick="verificar(this, false, '<b>Opción D:</b> ¡Error! Estar sucio o limpio es estética, no parte de los puntos técnicos de la lista.')">d) Coche sucio - Coche limpio</div>
+
+        <div id="justification" class="justification-box"></div>
+    </div>
+
+    <audio id="sound-correct"><source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="sound-incorrect"><source src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" type="audio/mpeg"></audio>
+
+    <div class="footer">
+        Diseñado por:<br>
+        <strong>Estudiantes del Seminario Didáctica de la Estadística - UdeA</strong>
+    </div>
+</div>
+
+<script>
+    function verificar(elemento, esCorrecto, mensaje) {
+        const opciones = document.querySelectorAll('.option');
+        const box = document.getElementById('justification');
+        const audioC = document.getElementById('sound-correct');
+        const audioI = document.getElementById('sound-incorrect');
+
+        opciones.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        box.style.display = 'block';
+        box.innerHTML = mensaje;
+
+        if (esCorrecto) {
+            elemento.classList.add('correct');
+            box.style.backgroundColor = '#d4edda';
+            box.style.color = '#155724';
+            audioC.play().catch(e => console.log("Audio bloqueado"));
+        } else {
+            elemento.classList.add('incorrect');
+            box.style.backgroundColor = '#f8d7da';
+            box.style.color = '#721c24';
+            audioI.play().catch(e => console.log("Audio bloqueado"));
+        }
+    }
+</script>
+
+</body>
+</html>
